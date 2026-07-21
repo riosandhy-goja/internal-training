@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gjs_library_book,gjs_library_book,model_gjs_library_book,base.group_user,1,1,1,1
+access_gjs_library_rental,gjs_library_rental,model_gjs_library_rental,base.group_user,1,1,1,1
