@@ -3,7 +3,7 @@
     <!-- explicit list view definition -->
 
     <record model="ir.ui.view" id="gjs_library_book_list">
-      <field name="name">gjs_library_book_list</field>
+      <field name="name">Master Book</field>
       <field name="model">gjs.library.book</field>
       <field name="arch" type="xml">
         <list>
@@ -15,8 +15,29 @@
       </field>
     </record>
 
-
-    <!-- actions opening views on models -->
+    <record model="ir.ui.view" id="gjs_library_book_form">
+      <field name="name">Master Book</field>
+      <field name="model">gjs.library.book</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <h1 class="d-flex flex-row align-items-center">
+                <field name="name" placeholder="Name"  />
+            </h1>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="description"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
     <record model="ir.actions.act_window" id="gjs_internal_training_book_action_window">
       <field name="name">gjs_internal_training_window</field>
@@ -24,9 +45,41 @@
       <field name="view_mode">list,form</field>
     </record>
 
+<!--============-->
+
+    <record model="ir.ui.view" id="gjs_library_rental_form">
+      <field name="name">Rental</field>
+      <field name="model">gjs.library.rental</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button string="Return" name="rental_return" type="object"
+            class="btn btn-primary" />
+            <field name="state" widget="statusbar" statusbar_visible="draft,borrowed,returned,overdue" readonly="1"/>
+          </header>
+          <sheet>
+            <h1 class="d-flex flex-row align-items-center">
+                <field name="name" placeholder="Description" required="True" />
+            </h1>
+            <group>
+              <group>
+                <field name="number_id"/>
+                <field name="book_id"/>
+                <field name="borrow_date"/>
+              </group>
+              <group>
+                <field name="due_date"/>
+                <field name="return_date"/>
+                <field name="penalty" readonly="1"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
     <record model="ir.ui.view" id="gjs_library_rental_list">
-      <field name="name">gjs_library_rental_list</field>
+      <field name="name">Rental</field>
       <field name="model">gjs.library.rental</field>
       <field name="arch" type="xml">
         <list>
@@ -41,13 +94,31 @@
       </field>
     </record>
 
-
-    <!-- actions opening views on models -->
-
     <record model="ir.actions.act_window" id="gjs_internal_training_rental_action_window">
       <field name="name">gjs_internal_training_rental_window</field>
       <field name="res_model">gjs.library.rental</field>
       <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.ui.view" id="gjs_library_config_list">
+      <field name="name">Configuration</field>
+      <field name="model">gjs.library.config</field>
+      <field name="arch" type="xml">
+        <list editable="bottom">
+          <field name="name"/>
+          <field name="value"/>
+          <field name="description"/>
+          <field name="state_active" string="State"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="gjs_internal_training_config_action_window">
+      <field name="name">gjs_internal_training_config_window</field>
+      <field name="res_model">gjs.library.config</field>
+      <field name="view_mode">list</field>
     </record>
 
     <!-- Top menu item -->
@@ -63,6 +134,10 @@
     <menuitem name="Rental" id="gjs_internal_training.gjs_library_rental_menu_2"
               parent="gjs_internal_training.menu_root"
               action="gjs_internal_training.gjs_internal_training_rental_action_window"/>
+
+    <menuitem name="Configuration" id="gjs_internal_training.gjs_library_config_menu_3"
+              parent="gjs_internal_training.menu_root"
+              action="gjs_internal_training.gjs_internal_training_config_action_window"/>
 
   </data>
 </odoo>
