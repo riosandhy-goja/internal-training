@@ -9,6 +9,4 @@ class gjs_library_book(models.Model):
     author = fields.Char(string="Author")
     isbn = fields.Char(String="ISBN")
     description = fields.Text(string="Description")
-
-
-
+    stock = fields.Integer(string="Stock")

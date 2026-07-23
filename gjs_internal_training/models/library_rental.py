@@ -7,8 +7,8 @@ class gjs_library_rental(models.Model):
     _description = 'GJS Library Rental'
 
     name = fields.Char(string="Name")
-    number_id = fields.Many2one('res.partner',string="Number ID")
-    book_id = fields.Many2one('gjs.library.book',string="ISBN")
+    number_id = fields.Many2one('res.users',string="Member Name")
+    book_id = fields.Many2one('gjs.library.book',string="Book")
     borrow_date = fields.Date(string="Borrow Date", default=fields.Date.today)
     due_date = fields.Date(string="Due Date")
     return_date = fields.Date(string="Return Date",readonly=1)
@@ -19,6 +19,24 @@ class gjs_library_rental(models.Model):
         ('overdue', 'Overdue'),
     ],tracking=True, string='State')
     penalty = fields.Float(string='Total Cost Penalty', readonly=1)
+    domain_isbn_stock = fields.Binary(string='ISBN Stock', compute='_get_isbn_stock')
+
+
+    @api.depends('book_id')
+    def _get_isbn_stock(self):
+        for rec in self:
+            if rec.book_id:
+
+                book = rec.env['gjs.library.book'].search([('stock', '>',0)])
+                if book:
+                    domain = [('id', 'in', book.ids)]
+                else:
+
+                    domain = [('id', '=', False)]
+                rec.domain_isbn_stock = domain
+            else:
+                domain = [('id', '=', False)]
+                rec.domain_isbn_stock = domain
 
     def rental_return(self):
         today = date.today()
@@ -27,9 +45,12 @@ class gjs_library_rental(models.Model):
             get_penalty = self.env['gjs.library.config'].search([('name','=','Penalty')])
             self.penalty = get_penalty.value * diff.days
             self.state = 'returned'
+
         else:
             self.state = 'returned'
         self.return_date = today
+        stock_book = self.book_id.stock or 0
+        self.book_id.stock = stock_book + 1
 
     @api.onchange('borrow_date')
     def _borrow_date(self):

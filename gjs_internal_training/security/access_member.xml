@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Category -->
+    <record id="module_category_library" model="ir.module.category">
+        <field name="name">Library</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Privilege -->
+    <record id="res_groups_privilege_library" model="res.groups.privilege">
+        <field name="name">Library</field>
+        <field name="category_id" ref="gjs_internal_training.module_category_library"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Member -->
+    <record id="group_library_user" model="res.groups">
+        <field name="name">Library Renters / Members</field>
+        <field name="privilege_id" ref="gjs_internal_training.res_groups_privilege_library"/>
+    </record>
+
+    <!-- Staff -->
+    <record id="group_library_staff" model="res.groups">
+        <field name="name">Library Staff</field>
+        <field name="privilege_id" ref="gjs_internal_training.res_groups_privilege_library"/>
+        <field name="implied_ids"
+               eval="[(4, ref('gjs_internal_training.group_library_user'))]"/>
+    </record>
+
+</odoo>

@@ -11,6 +11,7 @@
           <field name="author"/>
           <field name="isbn"/>
           <field name="description"/>
+          <field name="stock"/>
         </list>
       </field>
     </record>
@@ -28,10 +29,12 @@
           <sheet>
             <group>
               <group>
-                <field name="name"/>
                 <field name="author"/>
                 <field name="isbn"/>
                 <field name="description"/>
+              </group>
+              <group>
+                <field name="stock"/>
               </group>
             </group>
           </sheet>
@@ -64,7 +67,8 @@
             <group>
               <group>
                 <field name="number_id"/>
-                <field name="book_id"/>
+                <field name="domain_isbn_stock" readonly="1" invisible="1"/>
+                <field name="book_id" domain="domain_isbn_stock"/>
                 <field name="borrow_date"/>
               </group>
               <group>
@@ -129,15 +133,18 @@
 
     <menuitem name="Book" id="gjs_internal_training.gjs_library_book_menu_1"
               parent="gjs_internal_training.menu_root"
-              action="gjs_internal_training.gjs_internal_training_book_action_window"/>
+              action="gjs_internal_training.gjs_internal_training_book_action_window"
+              groups="gjs_internal_training.group_library_user,gjs_internal_training.group_library_staff"/>
 
     <menuitem name="Rental" id="gjs_internal_training.gjs_library_rental_menu_2"
               parent="gjs_internal_training.menu_root"
-              action="gjs_internal_training.gjs_internal_training_rental_action_window"/>
+              action="gjs_internal_training.gjs_internal_training_rental_action_window"
+              groups="gjs_internal_training.group_library_staff"/>
 
     <menuitem name="Configuration" id="gjs_internal_training.gjs_library_config_menu_3"
               parent="gjs_internal_training.menu_root"
-              action="gjs_internal_training.gjs_internal_training_config_action_window"/>
+              action="gjs_internal_training.gjs_internal_training_config_action_window"
+              groups="gjs_internal_training.group_library_staff"/>
 
   </data>
 </odoo>
