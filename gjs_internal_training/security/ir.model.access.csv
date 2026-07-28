@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gjs_library_book,gjs_library_book,model_gjs_library_book,gjs_internal_training.group_library_staff,1,1,1,1
+access_gjs_library_rental,gjs_library_rental,model_gjs_library_rental,gjs_internal_training.group_library_staff,1,1,1,1
+access_gjs_library_config,gjs_library_config,model_gjs_library_config,gjs_internal_training.group_library_staff,1,1,1,1
+access_gjs_library_book_user,gjs_library_book_user,model_gjs_library_book,gjs_internal_training.group_library_user,1,0,0,0
